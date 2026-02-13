@@ -1,236 +1,130 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-
-  <!-- ✅ Mobile + PC Responsive -->
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-  <title>Valentine Surprise 💘</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Valentine Surprise ❤️</title>
 
   <style>
     body {
       margin: 0;
-      font-family: "Comic Sans MS", cursive;
-      background: linear-gradient(to right, #ff9a9e, #fad0c4);
+      font-family: Arial, sans-serif;
+      background: pink;
       text-align: center;
-      overflow: hidden;
-      padding-top: 60px;
+      overflow-x: hidden;
     }
 
     h1 {
-      font-size: 50px;
-      color: white;
-      text-shadow: 2px 2px 10px red;
+      margin-top: 80px;
+      font-size: 2.5rem;
+      animation: fadeIn 2s ease;
     }
 
-    p {
+    .buttons {
+      margin-top: 50px;
+    }
+
+    button {
+      padding: 15px 30px;
       font-size: 20px;
-      color: white;
-    }
-
-    .btn {
-      padding: 15px 50px;
-      font-size: 22px;
       border: none;
-      border-radius: 40px;
+      border-radius: 12px;
       cursor: pointer;
-      margin: 20px;
       transition: 0.3s;
-      max-width: 90%;
     }
 
     #yesBtn {
       background: red;
       color: white;
-      box-shadow: 0 0 15px white;
-    }
-
-    #yesBtn:hover {
-      transform: scale(1.1);
     }
 
     #noBtn {
       background: white;
+      color: black;
       position: absolute;
     }
 
-    /* 🎵 Music Button */
-    #musicBtn {
-      padding: 10px 25px;
-      border: none;
-      border-radius: 20px;
-      background: hotpink;
-      color: white;
-      font-size: 18px;
-      cursor: pointer;
-      box-shadow: 0 0 10px white;
+    #msg {
+      margin-top: 40px;
+      font-size: 1.5rem;
+      color: darkred;
     }
 
-    /* Popup Box */
-    #popup {
-      display: none;
-      position: fixed;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      background: white;
-      padding: 30px;
-      border-radius: 25px;
-      box-shadow: 0 0 20px black;
-      z-index: 999;
-      width: 320px;
-      max-width: 90%;
+    /* Smooth animation */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    #popup h2 {
-      color: red;
-    }
-
-    #popup button {
-      margin-top: 15px;
-      padding: 10px 20px;
-      border: none;
-      background: hotpink;
-      color: white;
-      border-radius: 15px;
-      cursor: pointer;
-    }
-
-    /* Floating hearts */
+    /* Heart floating animation */
     .heart {
-      position: absolute;
+      position: fixed;
+      bottom: -20px;
       font-size: 25px;
-      animation: float 4s linear infinite;
+      animation: floatUp 6s linear infinite;
     }
 
-    @keyframes float {
-      0% {
-        transform: translateY(100vh);
-        opacity: 1;
-      }
-      100% {
-        transform: translateY(-10vh);
-        opacity: 0;
-      }
-    }
-
-    /* ✅ Mobile Responsive */
-    @media (max-width: 600px) {
-      h1 {
-        font-size: 32px;
-      }
-
-      p {
-        font-size: 16px;
-      }
-
-      .btn {
-        font-size: 18px;
-        padding: 12px 30px;
-      }
+    @keyframes floatUp {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(-800px); opacity: 0; }
     }
   </style>
 </head>
 
 <body>
 
+  <h1>💖 Will You Be My Valentine? 💖</h1>
 
-  <!-- Background Music -->
-  <audio id="bgMusic" loop>
-    <source src="music/love.mp3" type="audio/mpeg">
-  </audio>
-
-  <!-- 💖 CHANGE NAME HERE -->
-  <h1>💘 Will you be my Valentine, <span id="name">Khushi</span>? 💘</h1>
-  <p>Be careful… No is not an option 😏😂</p>
-
-  <!-- Buttons -->
-  <button class="btn" id="yesBtn" onclick="yesClicked()">Yes 💖</button>
-  <button class="btn" id="noBtn" onmouseover="moveNo()">No 😢</button>
-
-  <!-- Popup -->
-  <div id="popup">
-    <h2>YAYYYYY 😭💘</h2>
-    <p>You are my Valentine forever 💕✨</p>
-    <button onclick="closePopup()">Aww I love you 💖</button>
+  <div class="buttons">
+    <button id="yesBtn" onclick="goYes()">YES ❤️</button>
+    <button id="noBtn" onmouseover="moveNo()">NO 😭</button>
   </div>
 
+  <p id="msg"></p>
+
   <script>
-    let noBtn = document.getElementById("noBtn");
-
-    /* 🎵 Play Music */
-    function playMusic() {
-      document.getElementById("bgMusic").play();
-    }
-
-    /* Funny NO texts */
-    let noTexts = [
-      "No 😢",
-      "Are you sure? 🤨",
-      "Think again 😏",
-      "Wrong choice 😂",
-      "No is illegal 🚫",
-      "Just click YES 💖",
-      "Stop running 😭",
-      "Okay you love me 😌"
+    let noMessages = [
+      "Oii don't do that 😭",
+      "Try again 😂",
+      "No is not allowed 😈",
+      "You sure?? 👀",
+      "Come on say YES ❤️",
+      "Stop running behind NO 😭🤣"
     ];
 
-    let count = 0;
+    let msgIndex = 0;
 
-    /* YES Click */
-    function yesClicked() {
-      document.getElementById("popup").style.display = "block";
-      confettiBoom();
-    }
-
-    function closePopup() {
-      document.getElementById("popup").style.display = "none";
-    }
-
-    /* Impossible + Funny NO */
     function moveNo() {
-      let x = Math.random() * (window.innerWidth - 200);
-      let y = Math.random() * (window.innerHeight - 200);
+      let noBtn = document.getElementById("noBtn");
+
+      // Move button randomly
+      let x = Math.random() * (window.innerWidth - 100);
+      let y = Math.random() * (window.innerHeight - 100);
 
       noBtn.style.left = x + "px";
       noBtn.style.top = y + "px";
 
-      noBtn.innerHTML = noTexts[count % noTexts.length];
-      count++;
+      // Show funny messages
+      document.getElementById("msg").innerText =
+        noMessages[msgIndex];
+
+      msgIndex = (msgIndex + 1) % noMessages.length;
     }
 
-    /* Floating Hearts */
-    function createHeart() {
+    function goYes() {
+      window.location.href = "yes.html";
+    }
+
+    // Floating hearts effect
+    setInterval(() => {
       let heart = document.createElement("div");
-      heart.classList.add("heart");
-      heart.innerHTML = "💖";
-
-      heart.style.left = Math.random() * window.innerWidth + "px";
-      heart.style.fontSize = Math.random() * 30 + 15 + "px";
-
+      heart.className = "heart";
+      heart.innerHTML = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
       document.body.appendChild(heart);
 
-      setTimeout(() => heart.remove(), 4000);
-    }
-
-    setInterval(createHeart, 300);
-
-    /* Confetti Boom */
-    function confettiBoom() {
-      for (let i = 0; i < 25; i++) {
-        let conf = document.createElement("div");
-        conf.classList.add("heart");
-        conf.innerHTML = "🎉";
-
-        conf.style.left = Math.random() * window.innerWidth + "px";
-        conf.style.fontSize = "25px";
-
-        document.body.appendChild(conf);
-
-        setTimeout(() => conf.remove(), 3000);
-      }
-    }
+      setTimeout(() => heart.remove(), 6000);
+    }, 500);
   </script>
 
 </body>
